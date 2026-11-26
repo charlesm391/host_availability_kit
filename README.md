@@ -38,3 +38,10 @@ loop.
 ``socket.timeout`` on some platforms, and ``socket.timeout`` is a subclass of
 ``OSError`` on recent Pythons.  The classifier checks the timeout forms first
 so a slow host is reported as ``TIMEOUT`` and not ``UNREACHABLE``.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
